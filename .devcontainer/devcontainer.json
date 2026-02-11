@@ -1,0 +1,41 @@
+{
+    "name": "ROS Noetic Starter",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "remoteUser": "ros",
+    "runArgs": [
+        "--network=host",
+        "--privileged",
+        "--ipc=host",
+        // GUI Support (WSLg / X11)
+        "--env=DISPLAY=${env:DISPLAY}",
+        "--env=WAYLAND_DISPLAY=${env:WAYLAND_DISPLAY}",
+        "--env=XDG_RUNTIME_DIR=${env:XDG_RUNTIME_DIR}",
+        "--env=PULSE_SERVER=${env:PULSE_SERVER}"
+        // ROS 1 Network Configuration:
+        // ROS 1 relies on ROS_MASTER_URI. With --network=host, it defaults to http://localhost:11311
+    ],
+    "forwardPorts": [
+        8765
+    ],
+    "mounts": [
+        "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
+        "source=/mnt/wslg,target=/mnt/wslg,type=bind,consistency=cached"
+    ],
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            },
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-python.python",
+                "ranch-hand-robotics.rde-pack",
+                "twxs.cmake",
+                "ms-vscode.cmake-tools"
+            ]
+        }
+    }
+}

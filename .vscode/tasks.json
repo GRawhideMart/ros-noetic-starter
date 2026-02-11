@@ -1,0 +1,37 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "catkin: build",
+            "type": "shell",
+            "command": "catkin_make",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "detail": "Build the whole workspace using catkin_make."
+        },
+        {
+            "label": "catkin: test",
+            "type": "shell",
+            "command": "catkin_make run_tests",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "catkin: clean",
+            "type": "shell",
+            "command": "rm -rf build devel log",
+            "problemMatcher": []
+        },
+        {
+            "label": "foxglove: start bridge",
+            "type": "shell",
+            "command": "roslaunch foxglove_bridge foxglove_bridge.launch",
+            "isBackground": true,
+            "problemMatcher": [],
+            "detail": "Starts the WebSocket bridge on port 8765 for Foxglove Studio."
+        }
+    ]
+}
