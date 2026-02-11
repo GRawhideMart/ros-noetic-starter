@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y \
     git \
     bash-completion \
     ros-noetic-plotjuggler-ros \
+    ros-noetic-moveit ros-noetic-moveit-resources-panda-moveit-config \
     ros-noetic-foxglove-bridge \
     && rm -rf /var/lib/apt/lists/*
 

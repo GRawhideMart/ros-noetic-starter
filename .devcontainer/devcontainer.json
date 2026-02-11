@@ -1,5 +1,5 @@
 {
-    "name": "ROS Noetic Starter",
+    "name": "ROS Noetic Starter + Franka Emika Panda MoveIt! Config",
     "build": {
         "dockerfile": "Dockerfile",
         "context": ".."
